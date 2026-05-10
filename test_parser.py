@@ -1,8 +1,11 @@
 import os
 from src.invoice_parser import extract_supplier_id
+from src.supplier_lookup import get_supplier_email
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 READY_FOLDER = os.path.join(BASE_DIR, "Invoices", "ReadyToSend")
+CSV_PATH = os.path.join(BASE_DIR, "Data", "suppliers.csv")
 
 
 def test_parser():
@@ -20,7 +23,12 @@ def test_parser():
         supplier_id = extract_supplier_id(file)
 
         if supplier_id:
-            print(f"{file} -> {supplier_id}")
+            email = get_supplier_email(supplier_id, CSV_PATH)
+
+            if email:
+                print(f"{file} -> {supplier_id} -> {email}")
+            else:
+                print(f"{file} -> {supplier_id} -> EMAIL NOT FOUND")
         else:
             print(f"{file} -> INVALID")
 
